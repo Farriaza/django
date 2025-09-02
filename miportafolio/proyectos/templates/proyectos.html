@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Proyectos</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    /* 🔹 Menú como botones */
+    nav {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    nav button {
+      background: #2c3e50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    nav button:hover {
+      background: #1CB698;
+    }
+    nav button.active {
+      background: #1CB698;
+    }
+
+    /* 🔹 Estilo de las secciones */
+    .project-section {
+      display: none;
+      padding: 20px;
+      background: #f8f8f8;
+      margin-top: 10px;
+      border-radius: 10px;
+    }
+    .project-section.active {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    /* 🔹 Columna izquierda (texto) */
+    .project-text {
+      flex: 1;
+      text-align: left;
+    }
+
+    /* 🔹 Columna derecha (video/imagen) */
+    .project-media {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .project-media iframe,
+    .project-media img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+
+  <nav>
+    <button onclick="showProject('inventario')" id="btn-inventario">Inventario</button>
+    <button onclick="showProject('cruceros')" id="btn-cruceros">Cruceros</button>
+    <button onclick="showProject('portafolio')" id="btn-portafolio">Portafolio</button>
+  </nav>
+
+
+  <section id="inventario" class="project-section active">
+    <div class="project-text">
+      <h2>Automatización de Inventario</h2>
+      <p>Descubre cómo nuestra solución de automatización de inventario transforma la gestión de tus recursos, optimizando procesos y minimizando errores para una operación fluida y sin interrupciones. Además, esta solución integra análisis de datos en tiempo real para prever necesidades y evitar desabastecimientos. Facilita la toma de decisiones informadas y reduce costos operativos significativamente.</p>
+    </div>
+    <div class="project-media">
+      <iframe width="460" height="215" src="https://www.youtube.com/embed/6HY0BZSLdN4" allowfullscreen></iframe>
+    </div>
+  </section>
+
+
+  <section id="cruceros" class="project-section">
+    <div class="project-text">
+      <h2>Gestor de Cruceros</h2>
+      <p>Conoce nuestra innovadora herramienta de gestión de cruceros, diseñada para simplificar la logística, mejorar la experiencia del pasajero y potenciar la eficiencia en cada viaje, desde la reserva hasta el desembarque. Esta herramienta ofrece un sistema de reservas intuitivo, seguimiento en tiempo real de la flota y gestión de itinerarios personalizable, lo que resulta en una experiencia de viaje sin igual para los clientes. </p>
+    </div>
+    <div class="project-media">
+      <iframe width="460" height="215" src="https://www.youtube.com/embed/nMLbD-MLOKs" allowfullscreen></iframe>
+    </div>
+  </section>
+
+
+  <section id="portafolio" class="project-section">
+    <div class="project-text">
+      <h2>Portafolio</h2>
+      <p>Explora nuestro portafolio de proyectos exitosos. Cada iniciativa refleja nuestra dedicación a convertir ideas en realidades tangibles y funcionales, mostrando el alcance y la calidad de nuestro trabajo. Nuestro portafolio incluye una variedad de proyectos desde sitios web interactivos hasta aplicaciones empresariales complejas, todos diseñados para superar las expectativas del cliente. </p>
+      <a href="/portafolio/index.html" target="_blank">Ver Portafolio</a>
+    </div>
+    <div class="project-media">
+      <img src="{% static 'img/portafolio.jpg' %}" width="460" height="215">
+    </div>
+  </section>
+
+
+  <script>
+    function showProject(id) {
+      // Ocultar todas las secciones
+      document.querySelectorAll('.project-section').forEach(sec => sec.classList.remove('active'));
+      // Quitar estado activo en botones
+      document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+      // Mostrar la sección seleccionada
+      document.getElementById(id).classList.add('active');
+      // Activar el botón correspondiente
+      document.getElementById('btn-' + id).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

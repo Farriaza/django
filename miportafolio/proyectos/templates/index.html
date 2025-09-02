@@ -1,0 +1,206 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portafolio</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" />
+    <script src="https://unpkg.com/akar-icons-fonts"></script>
+    <script src="{% static 'js/app.js' %}" defer></script>
+     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  </head>
+  <body>
+   
+    <aside class="sidebar">
+      <header>
+        <button type="button" onclick="toggleSidebar()">
+          <i class="ai-three-line-horizontal"></i>
+        </button>
+        <img src="{% static 'img/logo.svg' %}" alt="Logo" />
+      </header>
+      <ul>
+     <li><button type="button" onclick="openModal('modalConfig')"><i class="ai-person"></i><p>Usuario</p></button></li>
+        <li><button type="button" onclick="openModal('modalSkills')"><i class="ai-briefcase"></i><p>Skills</p></button></li>
+        <li><button type="button" onclick="openModal('modalExperiencia')"><i class="ai-people-group"></i><p>Experiencia</p></button></li>
+        <li><button type="button" onclick="openModal('modalProyectos')"><i class="ai-folder-add"></i><p>Proyectos</p></button></li>
+        <li><button type="button" onclick="openModal('modalContacto')"><i class="ai-phone"></i><p>Contacto</p></button></li>
+        
+      </ul>
+      <div class="sidebar-footer">
+  <img src="{% static 'img/programador.gif' %}" alt="Gif Programador">
+</div>
+    </aside>
+ <!-- SECCION INICIO -->
+{% load static %}
+<section id="inicio" class="inicio">
+  <div class="contenido-banner">
+    
+    <!-- Columna Izquierda (imagen) -->
+    <div class="contenedor-img">
+      <img src="{% static 'img/yo.png' %}" alt="Foto de Fernando">
+    </div>
+
+    <!-- Columna Derecha (texto y redes) -->
+    <div class="contenedor-texto">
+      <h1>Hola, soy Fernando</h1>
+      <h2>Apasionado por la automatización y la programación</h2>
+      <p>
+        Estudiante avanzado de Ingeniería Informática en INACAP y próximo a certificarme como analista programador. 
+        Cuento con una sólida experiencia en desarrollo web y creación de aplicaciones, con dominio de Python, Django y MySQL. 
+        Mi portafolio incluye la automatización de un sistema de inventario tipo WMS, lo que demuestra mi capacidad para convertir ideas complejas en soluciones funcionales. 
+        Soy un profesional proactivo, orientado a resultados, con una gran capacidad para el aprendizaje continuo y la resolución de problemas. 
+        Estoy listo para unirme a un equipo y aportar soluciones innovadoras.
+      </p>
+<!-- Redes -->
+<div class="redes">
+  <!-- LinkedIn -->
+  <a href="https://www.linkedin.com/in/fernando-arriaza-a278a4276/" target="_blank">
+    <i class="fa-brands fa-linkedin"></i>
+  </a>
+
+  <!-- GitHub -->
+  <a href="https://github.com/tuusuario" target="_blank">
+    <i class="fa-brands fa-github"></i>
+  </a>
+
+  <!-- CompuTrabajo (usamos un maletín como icono representativo) -->
+  <a href="https://www.computrabajo.com/tu-perfil" target="_blank">
+    <i class="fa-solid fa-briefcase"></i>
+  </a>
+</div>
+
+    </div>
+    
+  </div>
+</section>    
+<!--Modales-->
+<div id="modalSkills" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modalSkills')">&times;</span>
+    <h2>Skills</h2>
+           <div class="skills-grid">
+            <div class="skill-col">
+                <div class="skill-title">Lenguajes de Programación</div>
+                <ul class="skill-list">
+                    <li>Python </li>
+                 
+                    <li>SQL (MySQL, SQL Server)</li>
+                    <li>NoSQL (MongoDB)</li>
+                    <li>HTML5 &amp; CSS3</li>
+                    <li>JavaScript </li>
+                </ul>
+            </div>
+            <div class="skill-col">
+                <div class="skill-title">Desarrollo Web</div>
+                <ul class="skill-list">
+                    <li>Flask Framework</li>
+                    <li>Django</li>
+                    <li>Diseño Responsivo</li>
+                    <li>Bootstrap</li>
+                    <li>WordPress</li>
+                    <li>Flask Framework</li>
+                </ul>
+            </div>
+            <div class="skill-col">
+                <div class="skill-title">Herramientas</div>
+                <ul class="skill-list">
+                    <li>Github </li>
+                    <li>Visual Studio Code</li>
+                    <li>Sql Server</li>
+                    <li>Oracle VM VirtualBox</li>
+                    <li>Inteligencia Artificial</li>
+                    <li>Cpanel (Hosting)</li>
+                </ul>
+            </div>
+             <div class="skill-col">
+                <div class="skill-title">Habilidades personales</div>
+                <ul class="skill-list">
+                    <li>Liderazgo de personas</li>
+                    <li>Análisis de datos e informes</li>
+                    <li>Planificación de corto y largo plazo</li>
+                    <li>Formación y mentoría</li>
+                    <li>Planificación de estrategias</li>
+                    <li>Gestión de presupuestaria</li>
+                    <li>Cumplimiento de normas y metas</li>
+                    
+                </ul>
+            </div>
+        </div>
+  </div>
+</div>
+
+<div id="modalExperiencia" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modalExperiencia')">&times;</span>
+    <h2>Experiencia</h2>
+   <article class="exp-item">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-company">CHILEAN TRADING</div>
+                        <div class="exp-title">Desarrollador Web Full Stack</div>
+                    </div>
+                    <span class="exp-date">Agosto 2024 – Agosto 2025</span>
+                </div>
+                <p class="exp-desc"><strong>Proyecto:</strong> Desarrollo de Sitio Web de Gestión de Inventario</p>
+                <ul class="exp-bullets">
+                    <li>Plataforma para almacenamiento, traslado y registro de productos en bodega.</li>
+                    <li>Backend en Python con MySQL y frontend nativo (HTML, CSS, JS).</li>
+                    <li>Captura de códigos DUN/EAN y ubicación mediante cámara del dispositivo.</li>
+                    <li>Automatización de registros en el proceso productivo.</li>
+                </ul>
+                <div>
+                    <span class="tag">Python</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">HTML5</span>
+                    <span class="tag">CSS3</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Automatización</span>
+                </div>
+            </article>
+  </div>
+</div>
+
+<div id="modalProyectos" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modalProyectos')">&times;</span>
+    <h2>Proyectos</h2>
+    <!-- Aquí puedes hacer un {% include 'proyectos.html' %} -->
+    {% include "proyectos.html" %}
+    
+  </div>
+</div>
+
+<div id="modalContacto" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modalContacto')">&times;</span>
+    <h2>Contacto</h2>
+
+    <!-- Formulario de contacto -->
+    <form id="contactForm">
+      <input type="text" id="nombre" name="nombre" placeholder="Nombre" required>
+      <input type="text" id="asunto" name="asunto" placeholder="Asunto" required>
+      <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje aquí..." required></textarea>
+
+      <!-- Botones -->
+      <div class="btn-group">
+        <button type="button" class="btn-email" onclick="enviarCorreo()">Enviar por Correo</button>
+        <button type="button" class="btn-whatsapp" onclick="enviarWhatsApp()">Escribeme por WhatsApp</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<div id="modalConfig" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modalConfig')">&times;</span>
+    <h2>Configuración</h2>
+    <p>Ajustes de usuario.</p>
+  </div>
+</div>
+
+   
+  </body>
+</html>
